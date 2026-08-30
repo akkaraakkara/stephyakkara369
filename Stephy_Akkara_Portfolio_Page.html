@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stephy Akkara — Power Electronics &amp; Smart Grid Researcher</title>
+<meta name="description" content="Stephy Akkara, PhD (EEE) — Power Electronics &amp; Smart Grid Researcher. Battery management systems, motor control, smart grid optimisation, and applied machine learning.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230A1A33'/%3E%3Ctext x='50' y='68' font-size='55' font-family='Georgia,serif' fill='white' text-anchor='middle'%3ESA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#060f1f;
+    --navy-900:#0a1a33;
+    --navy-800:#123262;
+    --navy-700:#1b4079;
+    --trace:#7fa8d9;
+    --trace-soft:#9fc0e8;
+    --white:#ffffff;
+    --off-white:#f4f6fa;
+    --line:#dfe6f0;
+    --ink:#0a1a33;
+    --muted:#54627c;
+    --radius:2px;
+    --maxw:1120px;
+    --display:'Space Grotesk', sans-serif;
+    --body:'IBM Plex Sans', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:var(--display);
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  ::selection{background:var(--navy-700);color:var(--white);}
+  :focus-visible{outline:2px solid var(--navy-700);outline-offset:3px;}
+
+  /* ---------- Eyebrow / labels ---------- */
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--trace);
+  }
+  .eyebrow--dark{color:var(--navy-700);}
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,26,51,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(127,168,217,0.25);
+  }
+  .nav__inner{
+    max-width:var(--maxw);margin:0 auto;padding:16px 28px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .nav__brand{
+    font-family:var(--display);font-weight:700;color:var(--white);
+    font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px;
+  }
+  .nav__brand .chip{
+    width:30px;height:30px;border:1px solid var(--trace);border-radius:3px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:12px;color:var(--trace);
+  }
+  .nav__links{display:flex;gap:28px;list-style:none;margin:0;padding:0;}
+  .nav__links a{
+    color:var(--trace-soft);text-decoration:none;font-size:14px;font-weight:500;
+    padding:6px 2px;border-bottom:1px solid transparent;transition:color .15s,border-color .15s;
+  }
+  .nav__links a:hover{color:var(--white);border-color:var(--trace);}
+  .nav__toggle{display:none;background:none;border:1px solid var(--trace);border-radius:3px;
+    width:40px;height:36px;color:var(--white);cursor:pointer;}
+  .nav__toggle span{display:block;width:18px;height:2px;background:var(--trace-soft);margin:3px auto;}
+
+  @media (max-width:820px){
+    .nav__links{
+      position:absolute;top:100%;left:0;right:0;
+      background:var(--navy-900);
+      flex-direction:column;gap:0;
+      max-height:0;overflow:hidden;transition:max-height .25s ease;
+      border-bottom:1px solid rgba(127,168,217,0.25);
+    }
+    .nav__links.open{max-height:400px;}
+    .nav__links a{display:block;padding:14px 28px;border-bottom:1px solid rgba(127,168,217,0.12);}
+    .nav__toggle{display:block;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    background:var(--navy-900);
+    color:var(--white);
+    overflow:hidden;
+    padding:96px 0 76px;
+  }
+  .hero__grid-bg{position:absolute;inset:0;opacity:.55;pointer-events:none;}
+  .hero__inner{position:relative;max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  .hero h1{font-size:clamp(40px,7vw,68px);font-weight:700;margin:14px 0 6px;}
+  .hero__role{
+    font-family:var(--mono);font-size:clamp(14px,2vw,17px);color:var(--trace-soft);
+    margin-bottom:22px;
+  }
+  .hero__lede{max-width:600px;font-size:17px;color:#c7d5ea;margin-bottom:34px;}
+  .hero__ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:44px;}
+  .btn{
+    font-family:var(--body);font-weight:600;font-size:14px;
+    padding:13px 24px;border-radius:2px;text-decoration:none;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:transform .15s ease, background .15s ease, color .15s ease;
+    border:1px solid transparent;cursor:pointer;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn--primary{background:var(--white);color:var(--navy-900);}
+  .btn--primary:hover{background:var(--trace-soft);}
+  .btn--ghost{border-color:rgba(255,255,255,0.4);color:var(--white);}
+  .btn--ghost:hover{border-color:var(--white);background:rgba(255,255,255,0.06);}
+  .btn--dark{border-color:var(--navy-700);color:var(--navy-900);}
+  .btn--dark:hover{background:var(--navy-900);color:var(--white);}
+
+  .hero__stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:rgba(127,168,217,0.25);
+    border:1px solid rgba(127,168,217,0.25);
+    max-width:760px;
+  }
+  .hero__stat{background:var(--navy-900);padding:18px 16px;}
+  .hero__stat b{display:block;font-family:var(--display);font-size:26px;}
+  .hero__stat span{font-family:var(--mono);font-size:11px;color:var(--trace-soft);letter-spacing:.04em;}
+  @media (max-width:640px){.hero__stats{grid-template-columns:repeat(2,1fr);}}
+
+  /* ---------- Section shell ---------- */
+  .section{padding:88px 0;border-bottom:1px solid var(--line);}
+  .section--off{background:var(--off-white);}
+  .section__head{max-width:640px;margin-bottom:44px;}
+  .section__title{font-size:clamp(28px,4vw,38px);margin-top:8px;}
+  .section__intro{color:var(--muted);font-size:16px;margin-top:14px;}
+  .divider{
+    height:1px;background:linear-gradient(90deg,var(--navy-700) 0,var(--navy-700) 40px,var(--line) 40px);
+    margin:0 0 44px;position:relative;
+  }
+  .divider::after{
+    content:"";position:absolute;left:40px;top:-3px;width:7px;height:7px;
+    border-radius:50%;background:var(--navy-700);
+  }
+
+  /* ---------- About ---------- */
+  .about__body{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start;}
+  @media (max-width:820px){.about__body{grid-template-columns:1fr;}}
+  .about__text p{font-size:17px;color:#2b3a52;max-width:60ch;}
+  .tag-grid{display:flex;flex-wrap:wrap;gap:10px;}
+  .tag{
+    font-family:var(--mono);font-size:12.5px;color:var(--navy-800);
+    border:1px solid var(--navy-800);border-radius:2px;padding:8px 12px;
+    background:var(--white);
+  }
+  .about__aside h4{font-size:13px;font-family:var(--mono);text-transform:uppercase;
+    letter-spacing:.08em;color:var(--muted);margin-bottom:16px;}
+
+  /* ---------- Timeline (Experience / Education) ---------- */
+  .timeline{position:relative;padding-left:34px;border-left:2px solid var(--navy-800);}
+  .timeline__item{position:relative;padding-bottom:44px;}
+  .timeline__item:last-child{padding-bottom:0;}
+  .timeline__item::before{
+    content:"";position:absolute;left:-41px;top:4px;width:12px;height:12px;
+    background:var(--white);border:2px solid var(--navy-700);
+  }
+  .timeline__meta{
+    font-family:var(--mono);font-size:12.5px;color:var(--navy-700);
+    display:flex;flex-wrap:wrap;gap:8px 14px;margin-bottom:6px;
+  }
+  .timeline__item h3{font-size:20px;margin-bottom:2px;}
+  .timeline__org{font-size:14px;color:var(--muted);margin-bottom:10px;font-style:italic;}
+  .timeline__item p{font-size:15.5px;color:#3a4863;max-width:66ch;margin:0;}
+
+  /* ---------- Publications ---------- */
+  .pub-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+  @media (max-width:820px){.pub-cols{grid-template-columns:1fr;}}
+  .pub-cols h3{font-size:15px;font-family:var(--mono);text-transform:uppercase;
+    letter-spacing:.06em;color:var(--navy-700);margin-bottom:18px;padding-bottom:10px;
+    border-bottom:1px solid var(--line);}
+  .pub-list{list-style:none;margin:0;padding:0;}
+  .pub-list li{padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px;}
+  .pub-list li:last-child{border-bottom:none;}
+  .pub-list .pub-title{color:var(--ink);font-weight:500;}
+  .pub-list .pub-meta{display:block;color:var(--muted);font-size:13px;margin-top:4px;}
+  .pub-list a{color:var(--navy-800);text-decoration:none;border-bottom:1px dotted var(--navy-700);}
+  .pub-list a:hover{color:var(--navy-700);}
+  .scholar-cta{margin-top:32px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .scholar-cta p{margin:0;color:var(--muted);font-size:14.5px;}
+
+  .patent-card{
+    margin-top:56px;border:1px solid var(--navy-800);padding:32px;
+    display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;background:var(--off-white);
+  }
+  @media (max-width:640px){.patent-card{grid-template-columns:1fr;}}
+  .patent-card h3{font-size:20px;margin:6px 0 10px;}
+  .patent-card .pub-meta{display:block;font-family:var(--mono);font-size:12.5px;color:var(--navy-700);margin-bottom:4px;}
+  .patent-card p{margin:10px 0 0;font-size:14.5px;color:var(--muted);}
+  .patent-icon{width:44px;height:44px;color:var(--navy-800);flex-shrink:0;}
+
+  /* ---------- Credentials ---------- */
+  .cred-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 56px;}
+  @media (max-width:820px){.cred-grid{grid-template-columns:1fr;}}
+  .cred-block h3{
+    font-size:14px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;
+    color:var(--navy-700);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--line);
+  }
+  .skill-group{margin-bottom:18px;}
+  .skill-group:last-child{margin-bottom:0;}
+  .skill-group h4{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:8px;}
+  .cert-list, .plain-list{list-style:none;margin:0;padding:0;}
+  .cert-list li, .plain-list li{
+    font-size:14.5px;padding:9px 0;border-bottom:1px solid var(--line);
+    display:flex;gap:10px;
+  }
+  .cert-list li:last-child, .plain-list li:last-child{border-bottom:none;}
+  .cert-list li .yr, .plain-list li .yr{font-family:var(--mono);font-size:12px;color:var(--navy-700);
+    flex-shrink:0;min-width:44px;}
+
+  /* ---------- Footer / Contact ---------- */
+  .footer{background:var(--navy-950);color:var(--white);padding:80px 0 36px;position:relative;overflow:hidden;}
+  .footer__inner{position:relative;max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  .footer h2{font-size:clamp(30px,5vw,44px);margin-bottom:14px;}
+  .footer p.lede{color:#aebede;max-width:520px;font-size:16px;margin-bottom:34px;}
+  .footer__links{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:56px;}
+  .pill{
+    font-family:var(--mono);font-size:13px;color:var(--trace-soft);
+    border:1px solid rgba(127,168,217,0.4);border-radius:100px;
+    padding:10px 18px;text-decoration:none;transition:all .15s ease;
+  }
+  .pill:hover{background:var(--trace-soft);color:var(--navy-950);border-color:var(--trace-soft);}
+  .footer__bottom{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    padding-top:28px;border-top:1px solid rgba(127,168,217,0.18);
+    font-size:12.5px;color:#7387a8;font-family:var(--mono);
+  }
+
+  /* reveal-on-scroll */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .pulse{animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="#top" class="nav__brand"><span class="chip">SA</span> Stephy Akkara</a>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="hero__grid-bg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g stroke="#7fa8d9" stroke-width="1.2" fill="none" opacity="0.35">
+      <path d="M0 120 H260 V60 H520 V180 H760"/>
+      <path d="M0 320 H140 V420 H400 V300 H700 V420 H1000"/>
+      <path d="M1200 80 H980 V220 H820"/>
+      <path d="M1200 500 H900 V400 H620 V520 H360"/>
+      <path d="M60 0 V80"/>
+      <path d="M700 0 V180"/>
+      <path d="M1000 640 V500"/>
+      <path d="M400 640 V520"/>
+    </g>
+    <g fill="#7fa8d9" opacity="0.55">
+      <circle cx="260" cy="120" r="3.5"/>
+      <circle cx="520" cy="60" r="3.5"/>
+      <circle cx="760" cy="180" r="3.5"/>
+      <circle cx="400" cy="420" r="3.5"/>
+      <circle cx="700" cy="300" r="3.5"/>
+      <circle cx="980" cy="80" r="3.5"/>
+      <circle cx="820" cy="220" r="3.5"/>
+      <circle cx="900" cy="500" r="3.5"/>
+      <circle cx="620" cy="400" r="3.5"/>
+      <circle cx="360" cy="520" r="3.5"/>
+    </g>
+    <circle class="pulse" r="4" fill="#ffffff">
+      <animateMotion dur="6s" repeatCount="indefinite" path="M0 320 H140 V420 H400 V300 H700 V420 H1000"/>
+    </circle>
+    <circle class="pulse" r="4" fill="#ffffff">
+      <animateMotion dur="8s" begin="1.2s" repeatCount="indefinite" path="M1200 500 H900 V400 H620 V520 H360"/>
+    </circle>
+  </svg>
+
+  <div class="hero__inner">
+    <div class="eyebrow">Portfolio — Power Electronics &amp; Smart Grid Research</div>
+    <h1>Stephy Akkara</h1>
+    <div class="hero__role">Ph.D. (EEE) · Power Electronics &amp; Smart Grid Researcher</div>
+    <p class="hero__lede">I design and optimise the systems that move and store electricity — from battery management and motor control to demand-side management in smart grids, combining power electronics with applied optimisation and machine learning.</p>
+    <div class="hero__ctas">
+      <a href="#research" class="btn btn--primary">View Research</a>
+      <a href="mailto:stephyakkara@gmail.com" class="btn btn--ghost">Get in Touch</a>
+    </div>
+    <div class="hero__stats">
+      <div class="hero__stat"><b>23+</b><span>PUBLICATIONS</span></div>
+      <div class="hero__stat"><b>1</b><span>WIPO PATENT</span></div>
+      <div class="hero__stat"><b>5+</b><span>YRS R&amp;D / TEACHING</span></div>
+      <div class="hero__stat"><b>2025</b><span>PHD AWARDED</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <div class="eyebrow eyebrow--dark">About</div>
+        <h2 class="section__title">Profile</h2>
+      </div>
+      <div class="divider"></div>
+      <div class="about__body">
+        <div class="about__text reveal">
+          <p>I'm an electrical engineer and researcher with a Ph.D. in Electrical &amp; Electronics Engineering (2025, Karunya Institute of Technology &amp; Sciences), specialising in power electronics, smart grid optimisation, energy storage systems, and advanced metering infrastructure.</p>
+          <p>Over the past five years I've combined industry R&amp;D — leading battery management system and BLDC motor control work at Blackpepper Technologies — with university teaching, postgraduate research mentorship, and technical consulting. My publication record spans 23+ peer-reviewed journal and conference papers across Elsevier and IEEE venues, alongside a filed WIPO patent and ongoing peer-review contributions to <em>Applied Energy</em> and the <em>International Journal of Educational Development</em>.</p>
+          <p>I'm currently open to postdoctoral and research positions in Australia and India.</p>
+        </div>
+        <div class="about__aside reveal">
+          <h4>Key Expertise</h4>
+          <div class="tag-grid">
+            <span class="tag">Power Electronics &amp; Drives</span>
+            <span class="tag">BLDC Motor Control (FOC/DTC)</span>
+            <span class="tag">Battery Management Systems</span>
+            <span class="tag">Energy Storage Optimisation</span>
+            <span class="tag">Smart Grid &amp; DSM</span>
+            <span class="tag">Metaheuristic Algorithms</span>
+            <span class="tag">Electric Vehicle Technologies</span>
+            <span class="tag">Advanced Metering Infrastructure</span>
+            <span class="tag">Machine Learning for Energy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section section--off" id="experience">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <div class="eyebrow eyebrow--dark">Career</div>
+        <h2 class="section__title">Experience</h2>
+      </div>
+      <div class="divider"></div>
+      <div class="timeline">
+        <div class="timeline__item reveal">
+          <div class="timeline__meta"><span>MAY 2026 – PRESENT</span></div>
+          <h3>E-Supervisor (Freelance)</h3>
+          <div class="timeline__org">Research Decode — Remote</div>
+          <p>Provide research guidance and mentorship to PhD and postgraduate students across engineering and technology domains — research methodology, data analysis, simulation, and scholarly writing — supporting manuscript preparation through to journal and conference publication.</p>
+        </div>
+        <div class="timeline__item reveal">
+          <div class="timeline__meta"><span>JUN 2023 – APR 2026</span></div>
+          <h3>Technical Research Consultant</h3>
+          <div class="timeline__org">SYS Technical Writing, Bengaluru, India</div>
+          <p>Delivered technical research, academic consulting, and scholarly writing for clients across multidisciplinary engineering domains: literature reviews, journal manuscripts, conference papers, and research proposals, alongside technical editing and manuscript submission workflows.</p>
+        </div>
+        <div class="timeline__item reveal">
+          <div class="timeline__meta"><span>MAR 2021 – APR 2023</span></div>
+          <h3>Associate Engineer — R&amp;D</h3>
+          <div class="timeline__org">Blackpepper Technologies Pvt. Ltd, Bangalore, India</div>
+          <p>Led the Battery Management System team — cell characterisation, SoC/SoH modelling, thermal analysis, and predictive algorithms for EV battery pack design. Developed closed- and open-loop BLDC motor control algorithms (FOC &amp; DTC) in MATLAB/Simulink, deployed to TI evaluation boards via Instaspin FOC and STM32CubeIDE. Designed the state-machine architecture for an E2W drivetrain and implemented text-to-speech conversion using the VDK tool.</p>
+        </div>
+        <div class="timeline__item reveal">
+          <div class="timeline__meta"><span>JUL 2019 – APR 2020</span></div>
+          <h3>Assistant Professor — EIE Department</h3>
+          <div class="timeline__org">Karpagam College of Engineering, Coimbatore, India</div>
+          <p>Taught Analog ICs &amp; Applications, Logic &amp; Discrete Control Systems, Applied Soft Computing, and Automotive Sensors; managed labs in PLC, Analog ICs, Electrical Machines, Process Control, and Sensors. Served as ERP, Placement, and WDC coordinator, and S5/S6 tutor. Supervised two final-year projects that led to Scopus-indexed publications.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <div class="eyebrow eyebrow--dark">Academic Record</div>
+        <h2 class="section__title">Education</h2>
+      </div>
+      <div class="divider"></div>
+      <div class="timeline">
+        <div class="timeline__item reveal">
+          <div class="timeline__meta"><span>2025</span></div>
+          <h3>Ph.D., Electrical &amp; Electronics Engineering</h3>
+          <div class="timeline__org">Karunya Institute of Technology &amp; Sciences, Coimbatore, Tamil Nadu, India</div>
+        </div>
+        <div class="timeline__item reveal">
+          <div class="timeline__meta"><span>2019</span></div>
+          <h3>M.Tech, Power Electronics</h3>
+          <div class="timeline__org">Jyothi Engineering College (APJ Abdul Kalam Technological University), Thrissur, Kerala, India</div>
+        </div>
+        <div class="timeline__item reveal">
+          <div class="timeline__meta"><span>2017</span></div>
+          <h3>B.Tech, Electrical &amp; Electronics Engineering</h3>
+          <div class="timeline__org">Jyothi Engineering College (University of Calicut), Thrissur, Kerala, India</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH & PUBLICATIONS -->
+  <section class="section section--off" id="research">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <div class="eyebrow eyebrow--dark">Research Output</div>
+        <h2 class="section__title">Publications &amp; Patent</h2>
+        <p class="section__intro">23+ Scopus-indexed and SCI journal publications across power electronics, smart grids, and applied optimisation. A selection is listed below.</p>
+      </div>
+      <div class="divider"></div>
+
+      <div class="pub-cols reveal">
+        <div>
+          <h3>Journal Articles (Selected)</h3>
+          <ul class="pub-list">
+            <li><span class="pub-title">Optimisation of Power Consumption in Smart Grids Using Coati Optimisation Algorithm</span><span class="pub-meta">Int. J. Electrical &amp; Electronics Engineering, 11(9), 128–141 · 2024</span></li>
+            <li><span class="pub-title">Review on Optimisation Techniques Used for Smart Grid</span><span class="pub-meta">Measurement: Sensors (Elsevier, Scopus) · 2023 · <a href="https://doi.org/10.1016/j.measen.2023.100918" target="_blank" rel="noopener">doi.org/10.1016/j.measen.2023.100918</a></span></li>
+            <li><span class="pub-title">Fuel Vehicle Improvement Using High Voltage Gain in DC-DC Boost Converter</span><span class="pub-meta">Renewable Energy Focus (Elsevier, Scopus), 43, 228–238 · 2022 · <a href="https://doi.org/10.1016/j.ref.2022.09.008" target="_blank" rel="noopener">doi.org/10.1016/j.ref.2022.09.008</a></span></li>
+            <li><span class="pub-title">PI Controller-Based Switching Reluctance Motor Drives Using Smart Bacterial Foraging Algorithm</span><span class="pub-meta">EAI Endorsed Transactions on AI and Robotics, Vol. 1, pp. 1–8 · 2022</span></li>
+            <li><span class="pub-title">A Revised RLS Algorithm for Low Frequency Electromechanical Oscillation</span><span class="pub-meta">JARDCS, Vol. 11, 04-Special Issue (SCI) · 2019</span></li>
+            <li><span class="pub-title">Simulation on the Generation of Electricity from Running Train Wheels</span><span class="pub-meta">IJMPERD, Vol. 9, Special Issue, pp. 1–13 (Scopus) · 2019</span></li>
+            <li><span class="pub-title">Atmospheric Water Absorption Kit</span><span class="pub-meta">JARDCS, Vol. 6, Issue 1, pp. 39–43 · 2019</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Conference Papers (Selected)</h3>
+          <ul class="pub-list">
+            <li><span class="pub-title">ACO-Enhanced DSM for Smart Grid Optimisation</span><span class="pub-meta">IEEE ICoICI, Coimbatore · 2025 · <a href="https://doi.org/10.1109/ICoICI65217.2025.11253180" target="_blank" rel="noopener">doi.org/10.1109/ICoICI65217.2025</a></span></li>
+            <li><span class="pub-title">Optimised Tariff Structures with Incentive-Based Pricing for DSM in Smart Grids</span><span class="pub-meta">IEEE ICICV, Tirunelveli, pp. 1249–1255 · 2025 · <a href="https://doi.org/10.1109/ICICV64824.2025.11085663" target="_blank" rel="noopener">doi.org/10.1109/ICICV64824.2025</a></span></li>
+            <li><span class="pub-title">Supercapacitor-Aided Battery System for Electric Vehicles</span><span class="pub-meta">AIP Conference Proceedings, Vol. 3137 · 2025 · <a href="https://doi.org/10.1063/5.0268063" target="_blank" rel="noopener">doi.org/10.1063/5.0268063</a></span></li>
+            <li><span class="pub-title">Energy Meter Data Analysis and Tariff Optimisation for Consumption Management</span><span class="pub-meta">IEEE AREIS, pp. 1–6 · 2024 · <a href="https://doi.org/10.1109/AREIS62559.2024.10893650" target="_blank" rel="noopener">doi.org/10.1109/AREIS62559.2024</a></span></li>
+            <li><span class="pub-title">Comparative Analysis on Supercapacitor-Based HEV</span><span class="pub-meta">AIP Conference Proceedings 2690, 020064 (Scopus) · 2023 · <a href="https://doi.org/10.1063/5.0120011" target="_blank" rel="noopener">doi.org/10.1063/5.0120011</a></span></li>
+            <li><span class="pub-title">Class E Centred Wireless Power Transfer System</span><span class="pub-meta">IEEE ICRAECC (Scopus) · 2019</span></li>
+            <li><span class="pub-title">GA Based Intelligent Algorithm for Efficient Power Transfer</span><span class="pub-meta">IEEE ICECCT (Scopus) · 2019</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="scholar-cta reveal">
+        <p>Full publication list, citations, and h-index on Google Scholar and Scopus.</p>
+        <a href="https://scholar.google.com/citations?user=jyDnYG4AAAAJ&amp;hl=en" target="_blank" rel="noopener" class="btn btn--dark">Google Scholar Profile →</a>
+      </div>
+
+      <div class="patent-card reveal">
+        <svg class="patent-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="8" y="6" width="32" height="36" rx="1"/>
+          <path d="M14 16h20M14 22h20M14 28h12"/>
+          <circle cx="24" cy="24" r="19" opacity="0.35"/>
+        </svg>
+        <div>
+          <span class="eyebrow eyebrow--dark">Filed Patent — WIPO</span>
+          <h3>Exoskeleton Hand for Stroke Survivor's Rehabilitation and Control via IoT-Based Optimisation</h3>
+          <span class="pub-meta">Patent No. 201941007778 A · Filed 28 Feb 2019 · Published 8 Mar 2019 · WIPO Patentscope, Page 10322</span>
+          <p><a href="https://patentscope.wipo.int/search/en/detail.jsf?docId=IN241132697" target="_blank" rel="noopener" style="color:var(--navy-800);border-bottom:1px dotted var(--navy-700);text-decoration:none;">View on WIPO Patentscope →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS -->
+  <section class="section" id="credentials">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <div class="eyebrow eyebrow--dark">Credentials</div>
+        <h2 class="section__title">Skills, Certifications &amp; Service</h2>
+      </div>
+      <div class="divider"></div>
+
+      <div class="cred-grid">
+        <div class="cred-block reveal">
+          <h3>Technical Skills</h3>
+          <div class="skill-group">
+            <h4>Simulation &amp; Design</h4>
+            <div class="tag-grid">
+              <span class="tag">MATLAB/Simulink</span><span class="tag">Proteus</span><span class="tag">AutoCAD</span><span class="tag">Revit MEP</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Embedded &amp; Control</h4>
+            <div class="tag-grid">
+              <span class="tag">Code Composer Studio</span><span class="tag">STM32CubeIDE</span><span class="tag">Instaspin FOC (TI)</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Programming &amp; Data</h4>
+            <div class="tag-grid">
+              <span class="tag">Python</span><span class="tag">C</span><span class="tag">NumPy</span><span class="tag">SciPy</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Algorithms &amp; AI</h4>
+            <div class="tag-grid">
+              <span class="tag">ACO</span><span class="tag">GA</span><span class="tag">BAS</span><span class="tag">Coati</span><span class="tag">SBF</span>
+              <span class="tag">Deep Learning</span><span class="tag">CNNs</span><span class="tag">Reinforcement Learning</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cred-block reveal">
+          <h3>Certifications</h3>
+          <ul class="cert-list">
+            <li><span class="yr">2026</span> Qualcomm AI Upskilling Certificate — Model to App</li>
+            <li><span class="yr">2023</span> Electric Vehicle Battery Management System — Advanced (Udemy)</li>
+            <li><span class="yr">2023</span> Optimization Problems and Algorithms (Udemy)</li>
+            <li><span class="yr">2022</span> EV Motor &amp; Battery Sizing Calculation using MS Excel (Decibel Labs)</li>
+            <li><span class="yr">2022</span> Optimization with Python: Solve Operations Research Problems (Udemy)</li>
+            <li><span class="yr">2021</span> MathWorks Onramps — MATLAB, Machine Learning, Deep Learning, Reinforcement Learning, Optimization</li>
+            <li><span class="yr">2021</span> Optimization with Metaheuristics in Python (Udemy)</li>
+            <li><span class="yr">2021</span> C Programming Step by Step (Udemy)</li>
+            <li><span class="yr">2020</span> NPTEL — Deep Learning for Visual Computing (Elite)</li>
+            <li><span class="yr">2020</span> NPTEL — Fuzzy Sets, Logic and Systems &amp; Applications</li>
+            <li><span class="yr">2020</span> NBA Accreditation &amp; Teaching Learning in Engineering (NATE)</li>
+            <li><span class="yr">2019</span> NPTEL — Basic Electric Circuits</li>
+            <li><span class="yr">2017</span> REVIT MEP Certification</li>
+          </ul>
+        </div>
+
+        <div class="cred-block reveal">
+          <h3>Academic Service &amp; Peer Review</h3>
+          <ul class="plain-list">
+            <li><span class="yr">3×</span> Peer Reviewer — <em>Applied Energy</em> (Elsevier)</li>
+            <li><span class="yr">1×</span> Peer Reviewer — <em>International Journal of Educational Development</em></li>
+            <li><span class="yr">2016–17</span> IEEE Member — Women's Cell Chairperson</li>
+            <li><span class="yr">2016–18</span> NSS Finance Coordinator · WDC Student Coordinator · College Magazine Sub-Editor</li>
+            <li><span class="yr">2018</span> Campus Ambassador — PACE Lab, Internshala, PEHIA Foundation</li>
+            <li><span class="yr">2015–17</span> Nature Club Student Coordinator</li>
+          </ul>
+        </div>
+
+        <div class="cred-block reveal">
+          <h3>Industry Exposure &amp; Internships</h3>
+          <ul class="plain-list">
+            <li><span class="yr">2 mo</span> Eddy Current Motors (India) Ltd, Chalakkudy — motor manufacturing &amp; testing</li>
+            <li><span class="yr">5 d</span> Kerala State Electricity Board, Madakkathara Substation, Thrissur</li>
+            <li><span class="yr">3 d</span> Indian Railways, Shoranur — Traction Substation</li>
+            <li><span class="yr">2 d</span> Indian Railways, Palakkad Division — MEMU Shed &amp; SCADA Operations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" id="contact">
+  <svg style="position:absolute;inset:0;opacity:0.25;" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g stroke="#7fa8d9" stroke-width="1.2" fill="none">
+      <path d="M0 60 H300 V160 H600"/>
+      <path d="M1200 320 H860 V220 H560"/>
+    </g>
+    <g fill="#7fa8d9">
+      <circle cx="300" cy="60" r="3"/><circle cx="600" cy="160" r="3"/>
+      <circle cx="860" cy="320" r="3"/><circle cx="560" cy="220" r="3"/>
+    </g>
+  </svg>
+  <div class="footer__inner">
+    <div class="eyebrow reveal">Get In Touch</div>
+    <h2 class="reveal">Let's connect.</h2>
+    <p class="lede reveal">Open to postdoctoral and research opportunities in Australia and India. Reach out by email or connect via the links below.</p>
+    <div class="hero__ctas reveal" style="margin-bottom:44px;">
+      <a href="mailto:stephyakkara@gmail.com" class="btn btn--primary">stephyakkara@gmail.com</a>
+    </div>
+    <div class="footer__links reveal">
+      <a class="pill" href="https://scholar.google.com/citations?user=jyDnYG4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="pill" href="https://orcid.org/0000-0002-0385-4314" target="_blank" rel="noopener">ORCID</a>
+      <a class="pill" href="https://www.linkedin.com/in/stephyakkara" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="pill" href="https://www.researchgate.net/profile/StephyAkkara" target="_blank" rel="noopener">ResearchGate</a>
+      <a class="pill" href="https://www.scopus.com/authid/detail.uri?authorId=57209716901" target="_blank" rel="noopener">Scopus</a>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Stephy Akkara</span>
+      <span>Kerala, India</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile nav toggle
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ links.classList.remove('open'); });
+  });
+
+  // scroll reveal
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
